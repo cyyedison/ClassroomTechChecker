@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#222;display:flex;flex-direction:column;align-items:center;padding:20px;gap:12px">
+<canvas id="c" width="1024" height="1024"></canvas>
+<button onclick="download()" style="padding:12px 24px;font-size:16px;cursor:pointer">Download icon.png</button>
+<script>
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+
+// Background
+const r = 180;
+ctx.beginPath();
+ctx.moveTo(r, 0);
+ctx.lineTo(1024 - r, 0);
+ctx.quadraticCurveTo(1024, 0, 1024, r);
+ctx.lineTo(1024, 1024 - r);
+ctx.quadraticCurveTo(1024, 1024, 1024 - r, 1024);
+ctx.lineTo(r, 1024);
+ctx.quadraticCurveTo(0, 1024, 0, 1024 - r);
+ctx.lineTo(0, r);
+ctx.quadraticCurveTo(0, 0, r, 0);
+ctx.closePath();
+ctx.fillStyle = '#0a7ea4';
+ctx.fill();
+
+// Monitor outer frame
+ctx.fillStyle = 'white';
+roundRect(ctx, 192, 220, 640, 430, 40);
+ctx.fill();
+
+// Monitor screen (dark)
+ctx.fillStyle = '#0a7ea4';
+roundRect(ctx, 222, 250, 580, 370, 24);
+ctx.fill();
+
+// Checkmark on screen
+ctx.strokeStyle = 'white';
+ctx.lineWidth = 60;
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+ctx.beginPath();
+ctx.moveTo(320, 440);
+ctx.lineTo(460, 580);
+ctx.lineTo(710, 340);
+ctx.stroke();
+
+// Stand neck
+ctx.fillStyle = 'white';
+roundRect(ctx, 472, 650, 80, 70, 8);
+ctx.fill();
+
+// Stand base
+ctx.fillStyle = 'white';
+roundRect(ctx, 342, 710, 340, 50, 25);
+ctx.fill();
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function download() {
+  const a = document.createElement('a');
+  a.download = 'icon.png';
+  a.href = c.toDataURL('image/png');
+  a.click();
+}
+</script>
+</body>
+</html>

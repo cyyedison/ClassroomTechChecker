@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background -->
+  <rect width="1024" height="1024" rx="200" fill="#0a7ea4"/>
+
+  <!-- Monitor body -->
+  <rect x="212" y="260" width="600" height="380" rx="36" fill="white" opacity="0.15"/>
+  <rect x="232" y="280" width="560" height="340" rx="24" fill="white" opacity="0.95"/>
+
+  <!-- Screen content (dark area) -->
+  <rect x="252" y="300" width="520" height="280" rx="12" fill="#0a7ea4"/>
+
+  <!-- Checkmark on screen -->
+  <polyline points="340,440 460,560 680,360" fill="none" stroke="white" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Monitor stand neck -->
+  <rect x="472" y="640" width="80" height="80" rx="8" fill="white" opacity="0.95"/>
+
+  <!-- Monitor stand base -->
+  <rect x="352" y="710" width="320" height="48" rx="24" fill="white" opacity="0.95"/>
+</svg>
